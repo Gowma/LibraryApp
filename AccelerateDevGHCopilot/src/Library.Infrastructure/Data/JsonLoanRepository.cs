@@ -52,4 +52,10 @@ public class JsonLoanRepository : ILoanRepository
             await _jsonData.LoadData();
         }
     }
+
+    public async Task<List<BookItem>> GetAvailableBookItems(int bookId)
+    {
+        await _jsonData.EnsureDataLoaded();
+        return _jsonData.GetAvailableBookItems(bookId);
+    }
 }

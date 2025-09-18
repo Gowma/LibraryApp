@@ -201,6 +201,21 @@ public class JsonData
         return populated;
     }
 
+    public List<BookItem> GetAvailableBookItems(int bookId)
+    {
+        List<BookItem> availableBookItems = new List<BookItem>();
+
+        foreach (BookItem bookItem in BookItems!)
+        {
+            if (bookItem.BookId == bookId && bookItem.Condition == "Available")
+            {
+                availableBookItems.Add(bookItem);
+            }
+        }
+
+        return availableBookItems;
+    }
+
     private async Task<T?> LoadJson<T>(string filePath)
     {
         using (FileStream jsonStream = File.OpenRead(filePath))
